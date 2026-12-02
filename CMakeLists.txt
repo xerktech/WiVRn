@@ -8,10 +8,10 @@ set(CMAKE_POLICY_DEFAULT_CMP0077 NEW)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_CXX_STANDARD 23)
-# WiVRn uses no C++ modules. Newer CMake otherwise synthesizes an `import std` module from
-# libstdc++'s std.compat.cc with our -Wundef -Werror flags, which fails on GCC 15 (XERK-3667).
+# WiVRn uses no C++ modules. CMake 4.5+ otherwise scans every C++20+ target and
+# builds an `import std` module from the system libstdc++ sources with each
+# target's own warning flags, so -Wundef -Werror fails on GCC 15's std.compat.cc.
 set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
-set(CMAKE_CXX_MODULE_STD OFF)
 set(CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
 
 if(ANDROID)
@@ -245,7 +245,8 @@ endif()
 
 # Common dependencies
 FetchContent_Declare(boost         EXCLUDE_FROM_ALL SYSTEM URL https://github.com/boostorg/boost/releases/download/boost-1.89.0/boost-1.89.0-cmake.tar.xz
-                                   URL_HASH SHA256=67acec02d0d118b5de9eb441f5fb707b3a1cdd884be00ca24b9a73c995511f74)
+                                   URL_HASH SHA256=67acec02d0d118b5de9eb441f5fb707b3a1cdd884be00ca24b9a73c995511f74
+                                   PATCH_COMMAND ${CMAKE_COMMAND} -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/PatchBoostLocale.cmake)
 
 # Client dependencies
 FetchContent_Declare(simdjson      EXCLUDE_FROM_ALL SYSTEM URL https://github.com/simdjson/simdjson/archive/refs/tags/v4.2.2.tar.gz

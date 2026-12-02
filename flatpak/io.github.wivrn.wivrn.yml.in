@@ -442,6 +442,9 @@ modules:
         url: BOOST_URL
         dest: deps/boost-src
         sha256: BOOST_SHA256
+      - type: shell
+        commands:
+         - cd deps/boost-src && cmake -P ../../cmake/PatchBoostLocale.cmake
       - type: archive
         url: MONADO_URL
         sha256: MONADO_SHA256
