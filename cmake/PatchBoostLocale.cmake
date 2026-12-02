@@ -1,4 +1,5 @@
-# FetchContent PATCH_COMMAND for the bundled Boost (run with the Boost source dir as cwd).
+# Patch for the bundled Boost, run with the Boost source dir as cwd: by FetchContent
+# PATCH_COMMAND, and by the flatpak manifest (FULLY_DISCONNECTED skips PATCH_COMMAND).
 # Boost.Locale <= 1.93 passes include/boost/locale.hpp to source_group(TREE include/boost/locale),
 # which CMake 4.5 rejects ("is not a prefix of file"). Apply the upstream fix
 # (boostorg/locale f51b58cd34, not yet in a release): drop locale.hpp from that list.
