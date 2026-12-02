@@ -3,6 +3,11 @@ on: [push, pull_request]
 jobs:
   locale-check:
     name: Locale check
+    # The org default GITHUB_TOKEN is read-only (XERK-3596); master pushes open/close locale issues.
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
     runs-on: ubuntu-24.04
     if: ${{ vars.APK_ONLY == '' }}
     steps:
