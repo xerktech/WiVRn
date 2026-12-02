@@ -8,6 +8,10 @@ set(CMAKE_POLICY_DEFAULT_CMP0077 NEW)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_CXX_STANDARD 23)
+# WiVRn uses no C++ modules. CMake 4.5+ otherwise scans every C++20+ target and
+# builds an `import std` module from the system libstdc++ sources with each
+# target's own warning flags, so -Wundef -Werror fails on GCC 15's std.compat.cc.
+set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 set(CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
 
 if(ANDROID)
